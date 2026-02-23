@@ -1,7 +1,10 @@
-public class IdUtil {
-    public static String nextStudentId(int currentCount) {
-        int next = currentCount + 1;
-        String num = String.format("%04d", next);
-        return "SST-2026-" + num;
+class IdUtil {
+
+    private static int counter = 1;
+
+    public static String generateId() {
+        String id = String.format("SST-2026-%04d", counter);
+        counter++;
+        return id;
     }
 }

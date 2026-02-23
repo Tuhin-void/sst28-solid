@@ -1,9 +1,18 @@
 import java.util.*;
 
-public class FakeDb {
-    private final List<StudentRecord> rows = new ArrayList<>();
+class FakeDb {
 
-    public void save(StudentRecord r) { rows.add(r); }
-    public int count() { return rows.size(); }
-    public List<StudentRecord> all() { return Collections.unmodifiableList(rows); }
+    private List<StudentRecord> students = new ArrayList<>();
+
+    public void save(StudentRecord record) {
+        students.add(record);
+    }
+
+    public int count() {
+        return students.size();
+    }
+
+    public List<StudentRecord> findAll() {
+        return students;
+    }
 }

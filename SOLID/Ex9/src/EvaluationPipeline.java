@@ -1,12 +1,27 @@
 public class EvaluationPipeline {
-    // DIP violation: high-level module constructs concretes directly
-    public void evaluate(Submission sub) {
-        Rubric rubric = new Rubric();
-        PlagiarismChecker pc = new PlagiarismChecker();
-        CodeGrader grader = new CodeGrader();
-        ReportWriter writer = new ReportWriter();
 
-        int plag = pc.check(sub);
+    private final PlagiarismService plagiarism;
+    private final GradingService grader;
+    private final ReportingService writer;
+    private final RubricProvider rubricProvider;
+
+    public EvaluationPipeline(
+            PlagiarismService plagiarism,
+            GradingService grader,
+            ReportingService writer,
+            RubricProvider rubricProvider) {
+
+        this.plagiarism = plagiarism;
+        this.grader = grader;
+        this.writer = writer;
+        this.rubricProvider = rubricProvider;
+    }
+
+    public void evaluate(Submission sub) {
+
+        Rubric rubric = rubricProvider.get();
+
+        int plag = plagiarism.check(sub);
         System.out.println("PlagiarismScore=" + plag);
 
         int code = grader.grade(sub, rubric);

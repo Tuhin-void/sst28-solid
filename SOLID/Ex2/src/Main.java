@@ -1,19 +1,31 @@
 import java.util.*;
 
 public class Main {
+
     public static void main(String[] args) {
+
         System.out.println("=== Cafeteria Billing ===");
 
-        CafeteriaSystem sys = new CafeteriaSystem();
-        sys.addToMenu(new MenuItem("M1", "Veg Thali", 80.00));
-        sys.addToMenu(new MenuItem("C1", "Coffee", 30.00));
-        sys.addToMenu(new MenuItem("S1", "Sandwich", 60.00));
+        TaxPolicy taxPolicy = new TaxRules();
+        DiscountPolicy discountPolicy = new DiscountRules();
 
-        List<OrderLine> order = List.of(
-                new OrderLine("M1", 2),
-                new OrderLine("C1", 1)
-        );
+        PricingCalculator calculator =
+                new PricingCalculator(taxPolicy, discountPolicy);
 
-        sys.checkout("student", order);
+        InvoiceFormatter formatter = new InvoiceFormatter();
+        InvoiceRepository repository =
+                new FileInvoiceRepository(new FileStore());
+
+        CafeteriaSystem system =
+                new CafeteriaSystem(calculator, formatter, repository);
+
+        system.addToMenu(new MenuItem("1", "Veg Thali", 80.00));
+        system.addToMenu(new MenuItem("2", "Coffee", 30.00));
+
+        List<OrderLine> lines = new ArrayList<>();
+        lines.add(new OrderLine("1", 2));
+        lines.add(new OrderLine("2", 1));
+
+        system.checkout("student", lines);
     }
 }
